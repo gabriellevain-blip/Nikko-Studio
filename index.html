@@ -1,33 +1,101 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101018">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d18">
 <title>Nikko Studio</title>
-
 <style>
-:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--line:#303044;--text:#f4f2fb;--muted:#a5a2b7;--accent:#bd8cff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#34234d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#101018cc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
-.brand{font-size:21px;font-weight:750}.brand span{color:var(--accent)}.status{color:var(--muted);font-size:12px}
-main{max-width:1080px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;font-size:11px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.sub,.hint{color:var(--muted)}.card{background:linear-gradient(145deg,var(--panel),#14141e);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}
-h2{font-size:19px;margin:0 0 10px}.profile{border:1px solid #6d5730;background:#332a1b;color:#f5dba7;padding:14px 16px;border-radius:12px;margin:18px 0}
-.profile code{white-space:normal;color:#fff0c5}.embed{background:#171722;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:900px}.embed iframe{display:block;width:100%;height:900px;border:0;background:#171722}
-footer{max-width:1080px;margin:30px auto;padding:0 22px 35px;color:var(--muted);font-size:12px}
-@media(max-width:720px){header{padding:0 18px}.status{max-width:130px;text-align:right}main{margin:28px auto}.embed{min-height:1050px}.embed iframe{height:1050px}}
-</style></head>
+:root{color-scheme:dark;--bg:#100d18;--panel:#191523;--panel2:#211a2d;--line:#342940;--text:#f7f2ff;--muted:#aaa0b8;--pink:#ff83c8;--violet:#b78aff;--good:#8de4b5;--bad:#ff929e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#422653 0,transparent 38%),radial-gradient(ellipse at 0% 50%,#241832 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}header{height:74px;border-bottom:1px solid #ffffff12;background:#100d18c9;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1120px)/2));position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(140deg,var(--pink),var(--violet));display:grid;place-items:center;color:#24152f;font-weight:900;box-shadow:0 5px 25px #c078dc44}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;margin-top:-3px}
+.topright{font-size:12px;color:var(--muted);display:flex;gap:9px;align-items:center}.dot{width:7px;height:7px;border-radius:50%;background:#8c7c9b;display:inline-block}
+main{max-width:1120px;margin:52px auto;padding:0 24px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--pink);font-weight:800}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-2px;margin:10px 0}.hero p{color:var(--muted);max-width:570px;margin:0}.hero-art{width:124px;height:124px;border-radius:36px;background:linear-gradient(145deg,#ff9bd1,#a780ff);display:grid;place-items:center;box-shadow:0 20px 60px #9c58d744;flex:none;transform:rotate(5deg)}.hero-art span{font-size:52px;filter:drop-shadow(0 6px 12px #4c286666)}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:20px;margin-top:34px}.card{background:linear-gradient(145deg,#211a2c,#171320);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 18px 55px #00000020}.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.cardhead h2{margin:0;font-size:18px;letter-spacing:-.3px}.tag{border:1px solid #74528c;color:#d9b8ff;background:#4b326027;border-radius:99px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.8px}
+label{display:block;font-size:12px;color:#d8cde4;font-weight:700;margin-bottom:9px}.field{margin-bottom:20px}textarea,input[type=password]{width:100%;border:1px solid #40334d;border-radius:13px;background:#100d18;color:var(--text);outline:none;padding:14px 15px;transition:.2s}textarea{resize:vertical;min-height:160px;line-height:1.6}textarea:focus,input:focus{border-color:#b78aff;box-shadow:0 0 0 3px #b78aff20}textarea::placeholder,input::placeholder{color:#70677d}
+.counter{display:flex;justify-content:space-between;color:#84798f;font-size:11px;margin-top:7px}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice button{border:1px solid #453750;background:#171320;color:#c9bdd4;padding:9px 13px;border-radius:11px;cursor:pointer;font-size:12px;transition:.18s}.choice button.active{background:#593b6c;border-color:#c08bff;color:white;box-shadow:inset 0 0 0 1px #d5a5ff22}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.primary{width:100%;border:0;border-radius:13px;padding:14px 18px;background:linear-gradient(100deg,#ff83c8,#b78aff);color:#28162f;font-weight:850;cursor:pointer;box-shadow:0 8px 26px #b26edb33;transition:.2s}.primary:hover{transform:translateY(-1px);filter:brightness(1.06)}.primary:disabled{opacity:.55;cursor:wait;transform:none}.status{font-size:12px;color:var(--muted);min-height:20px;margin-top:12px}.status.error{color:var(--bad)}.status.ok{color:var(--good)}
+.output{border:1px dashed #574365;border-radius:16px;background:#100d18;padding:18px;margin-top:16px;display:none}.output.show{display:block}.output-title{font-size:12px;color:#e8d9f6;font-weight:800;margin-bottom:12px}.output audio{width:100%;height:42px}.download{display:inline-block;color:#e5c7ff;font-size:12px;margin-top:12px;text-decoration:none}
+.sidecard{margin-bottom:18px}.sidecard h3{margin:0 0 8px;font-size:14px}.sidecard p{margin:0;color:var(--muted);font-size:12px}.prompt{font-size:12px;color:#cbb6df;background:#100d18;border:1px solid #3b2c49;padding:13px;border-radius:12px;margin-top:12px;line-height:1.55}.secure{margin-top:12px;font-size:11px;color:#8e829b;line-height:1.5}.secure a{color:#d7b4ff}.token{margin-top:14px}.token input{font-size:12px;padding:11px 12px}.tokenhint{font-size:10px;color:#887d94;margin-top:7px}
+footer{max-width:1120px;margin:28px auto 0;padding:0 24px 34px;color:#71677c;font-size:11px;display:flex;justify-content:space-between;gap:16px}
+@media(max-width:800px){main{margin:35px auto}.layout{grid-template-columns:1fr}.hero-art{width:86px;height:86px;border-radius:25px}.hero-art span{font-size:38px}}
+@media(max-width:520px){header{padding:0 17px}.topright{font-size:10px}.hero-art{display:none}.card{padding:18px}.two{grid-template-columns:1fr;gap:0}footer{display:block}}
+</style>
+</head>
 <body>
-<header><div class="brand">Nikko <span>Studio</span></div><div class="status">Voix neuronale en ligne</div></header>
+<header><div class="brand"><div class="logo">N</div><div>Nikko Studio<small>VOICE LAB</small></div></div><div class="topright"><span class="dot"></span> Espace de création vocal</div></header>
 <main>
-<section><div class="eyebrow">Voice creation workspace</div><h1>Donne une voix à Nikko.</h1><p class="sub">Nikko Studio utilise un moteur neuronal distant pour générer une vraie parole en français et en japonais. Aucun moteur vocal Windows ni synthèse vocale du navigateur.</p></section>
+<section class="hero"><div><div class="eyebrow">Ton personnage · Ta voix</div><h1>Fais entendre<br><span style="background:linear-gradient(90deg,#ff9bd1,#bda0ff);background-clip:text;color:transparent">Nikko.</span></h1><p>Écris une phrase, choisis son humeur et écoute Nikko prendre vie. Une voix neuronale expressive, pensée pour le français et le japonais.</p></div><div class="hero-art" aria-hidden="true"><span>♫</span></div></section>
+<div class="layout">
 <section class="card">
-<h2>Nikko Talk · Génération vocale</h2>
-<p class="hint">Le moteur audio est intégré ci-dessous depuis Hugging Face Spaces. Il fonctionne indépendamment de GitHub Pages.</p>
-<div class="profile"><strong>Profil vocal à utiliser dans « Control Instruction » :</strong><br><code>Original young feminine voice for the character Nikko; bright, high-pitched, clear, lively and expressive, youthful but natural, cheerful energy, crisp French or Japanese pronunciation. Do not imitate any real person.</code><br><br>Tu peux modifier l'expression (douce, joyeuse, énergique…) sans changer l'identité vocale.</div>
-<div class="embed"><iframe title="Générateur vocal VoxCPM2" src="https://inmean-voxcpm2-demo.hf.space/" loading="lazy" allow="clipboard-read; clipboard-write; autoplay" referrerpolicy="no-referrer"></iframe></div><p class="hint">Si le générateur ne s’affiche pas dans cette fenêtre, <a href="https://huggingface.co/spaces/inmean/voxcpm2-demo" target="_blank" rel="noopener noreferrer">ouvre directement le moteur VoxCPM2</a>.</p>
+<div class="cardhead"><h2>Générateur vocal</h2><span class="tag">NIKKO TALK</span></div>
+<div class="field"><label for="text">TON TEXTE</label><textarea id="text" maxlength="1000" placeholder="Écris ici ce que Nikko doit dire…&#10;&#10;やっほー！ニッコーだよ！">Salut ! Moi, c'est Nikko. Je suis ravie de te rencontrer !</textarea><div class="counter"><span>Jusqu'à 1 000 caractères</span><span id="count">62 / 1 000</span></div></div>
+<div class="two">
+<div class="field"><label>LANGUE</label><div class="choice" id="language"><button class="active" data-value="fr">🇫🇷 Français</button><button data-value="ja">🇯🇵 日本語</button></div></div>
+<div class="field"><label>ÉMOTION</label><div class="choice" id="mood"><button class="active" data-value="bright">Énergique</button><button data-value="natural">Naturelle</button><button data-value="soft">Douce</button><button data-value="surprised">Surprise</button></div></div>
+</div>
+<button class="primary" id="generate">♫　Générer la voix de Nikko</button>
+<div class="status" id="status" role="status">Prête à générer. Connecte le moteur vocal pour commencer.</div>
+<div class="output" id="output"><div class="output-title">APERÇU AUDIO · NIKKO</div><audio id="audio" controls></audio><a class="download" id="download" download="nikko.wav">↓ Télécharger le fichier audio</a></div>
 </section>
-<section class="card"><h2>Nikko Sing</h2><p class="hint">Le moteur intégré génère de la parole. La synthèse chantée avec notes, durée des syllabes, vibrato et mélodie reste une étape séparée : elle n'est pas encore disponible.</p></section>
-<section class="card"><h2>À propos du moteur</h2><p class="hint">VoxCPM2 est un modèle neuronal multilingue. Le service distant peut se mettre en veille, être en file d'attente ou appliquer des quotas. Les requêtes vocales sont traitées par le service Hugging Face, pas par GitHub Pages.</p></section>
+<aside>
+<section class="card sidecard"><h3>✧ Profil vocal de Nikko</h3><p>Une identité vocale originale : lumineuse, jeune, aiguë et expressive, sans imiter une personne réelle.</p><div class="prompt" id="profile">Voix féminine originale, jeune et lumineuse, aiguë mais naturelle, articulation française claire, ton joyeux, vivant et expressif.</div></section>
+<section class="card sidecard"><h3>Connexion du moteur</h3><p>Le moteur neuronal VoxCPM2 fonctionne sur Hugging Face. Son accès ZeroGPU demande un jeton personnel Hugging Face.</p>
+<div class="token"><label for="token">JETON HUGGING FACE</label><input id="token" type="password" autocomplete="off" placeholder="hf_…"><div class="tokenhint">Utilisé uniquement dans cette session et envoyé directement à Hugging Face. Il n'est pas enregistré sur le site.</div></div>
+<p class="secure"><a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Créer un jeton Hugging Face</a> · Un jeton avec accès en lecture suffit pour appeler un Space public.</p>
+</section>
+<section class="card sidecard"><h3>À venir · Nikko Sing</h3><p>La voix chantée, les notes, les vibratos et le contrôle de la mélodie seront ajoutés dans un moteur séparé.</p></section>
+</aside>
+</div>
 </main>
-<footer>Nikko Studio · Interface hébergée sur GitHub Pages · Génération audio fournie par Hugging Face Spaces.</footer>
+<footer><span>Nikko Studio · Interface web</span><span>GitHub Pages × VoxCPM2</span></footer>
+<script type="module">
+import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.17.1/dist/index.min.js";
+const $=id=>document.getElementById(id);
+let language="fr",mood="bright",client=null;
+const voiceBase="Original young feminine voice for Nikko, bright, high-pitched but natural, clear and lively, expressive youthful timbre, crisp pronunciation. Do not imitate any real person.";
+const moodText={bright:"cheerful, energetic, smiling and lively delivery",natural:"natural conversational delivery, expressive but balanced",soft:"soft, gentle, calm and warm delivery",surprised:"playful, surprised, sparkling and animated delivery"};
+function choose(group,callback){$(group).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ $(group).querySelectorAll("button").forEach(x=>x.classList.remove("active"));b.classList.add("active");callback(b.dataset.value)}))}
+choose("language",v=>{language=v;updateProfile()});choose("mood",v=>{mood=v;updateProfile()});
+function updateProfile(){$("profile").textContent=(language==="fr"?"Voix féminine originale, jeune et lumineuse, aiguë mais naturelle, articulation française claire. ":"Original young feminine voice, bright and naturally high-pitched, with clear Japanese pronunciation. ")+moodText[mood]+"."}
+$("text").addEventListener("input",()=>{$("count").textContent=$("text").value.length+" / 1 000"});
+$("generate").addEventListener("click",async()=>{
+ const text=$("text").value.trim(),token=$("token").value.trim(),btn=$("generate"),status=$("status");
+ $("output").classList.remove("show");
+ if(!text){status.textContent="Écris d'abord une phrase.";status.className="status error";return}
+ if(!token.startsWith("hf_")){status.innerHTML='Ajoute ton jeton Hugging Face pour autoriser le moteur ZeroGPU. <a style="color:#d7b4ff" href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Obtenir un jeton</a>.';status.className="status error";return}
+ btn.disabled=true;btn.textContent="Génération en cours…";status.textContent="Connexion au moteur neuronal…";status.className="status";
+ try{
+  client=await Client.connect("inmean/voxcpm2-demo",{token});
+  status.textContent="Analyse des commandes vocales…";
+  const api=await client.view_api();
+  const endpoints=api.named_endpoints||{};
+  const candidates=Object.entries(endpoints).filter(([name,e])=>(e.parameters||[]).some(p=>/target text|text to synthesize|text/i.test(p.label||""))&&(e.returns||[]).some(p=>/audio/i.test((p.label||"")+" "+(p.type||"")+" "+(p.component||""))));
+  if(!candidates.length)throw new Error("Le moteur ne présente pas d'API audio compatible. Consulte « Use via API » sur le Space VoxCPM2.");
+  const [endpoint,definition]=candidates[0];
+  const params=definition.parameters||[];
+  const payload=params.map(p=>{
+   const label=(p.label||"").toLowerCase();
+   if(label.includes("text"))return text;
+   if(label.includes("control instruction"))return voiceBase+" "+moodText[mood]+(language==="ja"?" Speak Japanese with native pronunciation.":" Speak French with native pronunciation.");
+   if(label.includes("language"))return language;
+   if(label.includes("ultimate cloning"))return false;
+   if(label.includes("seed"))return -1;
+   if(p.type==="boolean")return false;
+   if(p.type==="number")return p.parameter_default??0;
+   return null;
+  });
+  const requiredUnknown=params.filter(p=>p.parameter_has_default===false&&!/text|control instruction|language|ultimate cloning|seed/i.test(p.label||""));
+  if(requiredUnknown.length)throw new Error("Paramètre du moteur non reconnu : "+requiredUnknown.map(p=>p.label).join(", "));
+  status.textContent="Nikko prépare sa voix… cela peut prendre un moment.";
+  const result=await client.predict(endpoint,payload);
+  const audioData=(result.data||[]).find(x=>x&&typeof x==="object"&&(x.url||x.path||x.blob))||(result.data||[]).find(x=>typeof x==="string"&&x.startsWith("http"));
+  if(!audioData)throw new Error("Le moteur a répondu, mais aucun fichier audio n'a été reçu.");
+  let src=audioData.url||audioData.path||audioData;
+  if(typeof src==="string"&&src.startsWith("/"))src="https://inmean-voxcpm2-demo.hf.space"+src;
+  $("audio").src=src;$("download").href=src;$("output").classList.add("show");
+  status.textContent="La voix de Nikko est prête !";status.className="status ok";
+ }catch(err){console.error(err);status.textContent="Impossible de générer la voix : "+(err.message||String(err));status.className="status error"}
+ finally{btn.disabled=false;btn.textContent="♫　Générer la voix de Nikko"}
+});
+</script>
 </body></html>
