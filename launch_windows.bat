@@ -28,9 +28,11 @@ if errorlevel 1 goto failed
 pip install -r requirements.txt
 if errorlevel 1 goto failed
 echo.
-echo Demarrage de Nikko Studio...
+echo Demarrage du moteur vocal dans une nouvelle fenetre...
+start "Nikko Voice Engine" cmd /k ""%CD%\.venv\Scripts\python.exe" -m uvicorn app:app --host 127.0.0.1 --port 8000"
+timeout /t 3 /nobreak >nul
 start "" http://127.0.0.1:8000
-python -m uvicorn app:app --host 127.0.0.1 --port 8000
+echo Nikko Studio est ouvert. Laisse la fenetre "Nikko Voice Engine" ouverte.
 goto end
 :failed
 echo.
