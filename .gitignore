@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.generated/
+*.wav
+*.mp3
+*.flac
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.bin
+pretrained_models/
+models/
+common_voice_*/
+common_voice_manifest.jsonl
