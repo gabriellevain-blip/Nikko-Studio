@@ -1,61 +1,33 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101018"><title>Nikko Studio</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--panel2:#20202d;--line:#303044;--text:#f4f2fb;--muted:#a5a2b7;--accent:#bd8cff;--accent2:#7bcbff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#34234d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#101018cc;position:sticky;top:0;backdrop-filter:blur(14px)}
-    .brand{font-size:21px;font-weight:750}.brand span{color:var(--accent)}.status{color:var(--muted);font-size:12px}
-    main{max-width:1080px;margin:42px auto;padding:0 22px}.hero{margin-bottom:28px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;font-size:11px}
-    h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);max-width:680px}
-    nav{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 16px;border-radius:12px;cursor:pointer}.tab[aria-selected=true]{background:#302342;border-color:#8055a8;color:white}
-    .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#14141e);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 45px #0002}
-    h2{font-size:18px;margin:0 0 14px}.hint{color:var(--muted);font-size:13px}label{display:block;font-weight:650;margin:16px 0 7px}
-    select,textarea,input{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:12px;font:inherit}
-    textarea{min-height:145px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary,.secondary{border:0;border-radius:11px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--accent);color:#1b1027}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.55;cursor:wait}
-    .notice{border:1px solid #6d5730;background:#332a1b;color:#f5dba7;padding:13px 15px;border-radius:12px;font-size:13px;margin-top:16px}
-    .avatar{width:100%;aspect-ratio:1.25;border-radius:14px;background:radial-gradient(circle at 50% 40%,#60417d,#25233a 60%,#171722);display:grid;place-items:center;font-size:76px;margin-bottom:14px}
-    .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:11px;margin:3px 4px 0 0}
-    .panel{display:none}.panel.active{display:block}.feature{padding:12px 0;border-bottom:1px solid var(--line)}.feature:last-child{border:0}
-    audio{width:100%;margin-top:14px}footer{max-width:1080px;margin:30px auto;padding:0 22px 35px;color:var(--muted);font-size:12px}
-    @media(max-width:720px){.layout{grid-template-columns:1fr}header{padding:0 18px}.status{max-width:130px;text-align:right}main{margin:28px auto}}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101018">
+<title>Nikko Studio</title>
+<script type="module" src="https://gradio.s3-us-west-2.amazonaws.com/5.20.1/gradio.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--line:#303044;--text:#f4f2fb;--muted:#a5a2b7;--accent:#bd8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#34234d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:#101018cc;position:sticky;top:0;backdrop-filter:blur(14px);z-index:2}
+.brand{font-size:21px;font-weight:750}.brand span{color:var(--accent)}.status{color:var(--muted);font-size:12px}
+main{max-width:1080px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;font-size:11px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.sub,.hint{color:var(--muted)}.card{background:linear-gradient(145deg,var(--panel),#14141e);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}
+h2{font-size:19px;margin:0 0 10px}.profile{border:1px solid #6d5730;background:#332a1b;color:#f5dba7;padding:14px 16px;border-radius:12px;margin:18px 0}
+.profile code{white-space:normal;color:#fff0c5}.embed{background:#fff;border-radius:14px;overflow:hidden;min-height:820px}.embed gradio-app{width:100%;min-height:820px}
+footer{max-width:1080px;margin:30px auto;padding:0 22px 35px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:0 18px}.status{max-width:130px;text-align:right}main{margin:28px auto}.embed,.embed gradio-app{min-height:1000px}}
+</style></head>
 <body>
-<header><div class="brand">Nikko <span>Studio</span></div><div class="status" id="engineStatus">Vérification du moteur…</div></header>
+<header><div class="brand">Nikko <span>Studio</span></div><div class="status">Voix neuronale en ligne</div></header>
 <main>
-  <section class="hero"><div class="eyebrow">Voice creation workspace</div><h1>Donne une voix à Nikko.</h1><p class="sub">Une voix synthétique originale et expressive en français et en japonais, propulsée par un moteur neuronal — sans voix Windows ni synthèse vocale du navigateur.</p></section>
-  <nav role="tablist" aria-label="Espaces de travail">
-    <button class="tab" role="tab" aria-selected="true" data-tab="talk">Nikko Talk</button><button class="tab" role="tab" aria-selected="false" data-tab="sing">Nikko Sing</button><button class="tab" role="tab" aria-selected="false" data-tab="voice">Identité vocale</button><button class="tab" role="tab" aria-selected="false" data-tab="settings">Paramètres</button>
-  </nav>
-  <section id="talk" class="panel active"><div class="layout">
-    <div class="card"><h2>Faire parler Nikko</h2><p class="hint">Écris ton texte, choisis la langue et l'expression, puis lance la génération neuronale.</p>
-      <label for="language">Langue</label><select id="language"><option value="fr">Français</option><option value="ja">日本語 · Japonais</option></select>
-      <label for="text">Texte</label><textarea id="text" placeholder="Écris ici ce que Nikko devra dire…"></textarea>
-      <label for="mood">Expression</label><select id="mood"><option value="bright">Joyeuse et énergique</option><option value="natural">Naturelle et expressive</option><option value="soft">Douce et calme</option><option value="surprised">Surprise et pétillante</option><option value="determined">Déterminée</option></select>
-      <div class="actions"><button class="primary" id="speak">▶ Faire parler Nikko</button><button class="secondary" id="clear">Effacer</button></div>
-      <p id="feedback" class="hint" aria-live="polite">Aucun audio généré pour le moment.</p><audio id="player" controls hidden></audio>
-      <div class="notice">Le moteur nécessite une première installation et le téléchargement automatique du modèle (environ plusieurs gigaoctets). La première génération peut prendre du temps.</div>
-    </div>
-    <aside class="card"><div class="avatar" aria-hidden="true">♫</div><h2>Nikko</h2><p class="hint">Voix originale · Français / 日本語</p><span class="pill">Neural TTS</span><span class="pill">Voice design</span><span class="pill">48 kHz</span>
-      <div class="feature"><strong>Identité vocale</strong><div class="hint">Voix féminine jeune, aiguë, claire, énergique et expressive, sans imiter une personne réelle.</div></div>
-      <div class="feature"><strong>Moteur</strong><div class="hint">VoxCPM2 · modèle multilingue avec conception de voix.</div></div>
-    </aside>
-  </div></section>
-  <section id="sing" class="panel"><div class="card"><h2>Nikko Sing</h2><p class="hint">La parole neuronale est la première étape. Le chant nécessitera ensuite un module dédié pour aligner phonèmes, notes, durée des syllabes et hauteur.</p><label for="lyrics">Paroles</label><textarea id="lyrics" placeholder="Écris les paroles de la chanson…"></textarea><label for="tempo">Tempo (BPM)</label><input id="tempo" type="number" min="40" max="240" value="120"><div class="notice">La génération chantée n'est pas encore implémentée. Aucun faux rendu audio ne sera affiché.</div></div></section>
-  <section id="voice" class="panel"><div class="card"><h2>Identité vocale de Nikko</h2><div class="feature"><strong>Caractère</strong><div class="hint">Jeune voix féminine originale, aiguë, vivante, claire, énergique et nuancée.</div></div><div class="feature"><strong>Langues</strong><div class="hint">Français et japonais, pris en charge par le modèle de base.</div></div><div class="feature"><strong>Évolution</strong><div class="hint">Le profil de voix est défini par description. Un futur affinage pourra utiliser des enregistrements créés spécialement pour Nikko et autorisés pour l'entraînement.</div></div></div></section>
-  <section id="settings" class="panel"><div class="card"><h2>État du moteur</h2><div class="feature"><strong>Mode local</strong><div class="hint">Le modèle s'exécute sur ton PC via Python et PyTorch. Une carte graphique compatible est fortement recommandée.</div></div><div class="feature"><strong>Mode cloud</strong><div class="hint">Pas encore configuré. Aucun service externe ni envoi de texte n'est activé par défaut.</div></div><div class="feature"><strong>Voix système</strong><div class="hint">Interdites : aucun appel aux voix Windows ou à speechSynthesis.</div></div><p id="health" class="hint">Connexion au moteur en cours…</p></div></section>
+<section><div class="eyebrow">Voice creation workspace</div><h1>Donne une voix à Nikko.</h1><p class="sub">Nikko Studio utilise un moteur neuronal distant pour générer une vraie parole en français et en japonais. Aucun moteur vocal Windows ni synthèse vocale du navigateur.</p></section>
+<section class="card">
+<h2>Nikko Talk · Génération vocale</h2>
+<p class="hint">Le moteur audio est intégré ci-dessous depuis Hugging Face Spaces. Il fonctionne indépendamment de GitHub Pages.</p>
+<div class="profile"><strong>Profil vocal à utiliser dans « Control Instruction » :</strong><br><code>Original young feminine voice for the character Nikko; bright, high-pitched, clear, lively and expressive, youthful but natural, cheerful energy, crisp French or Japanese pronunciation. Do not imitate any real person.</code><br><br>Tu peux modifier l'expression (douce, joyeuse, énergique…) sans changer l'identité vocale.</div>
+<div class="embed"><gradio-app space="inmean/voxcpm2-demo"></gradio-app></div>
+</section>
+<section class="card"><h2>Nikko Sing</h2><p class="hint">Le moteur intégré génère de la parole. La synthèse chantée avec notes, durée des syllabes, vibrato et mélodie reste une étape séparée : elle n'est pas encore disponible.</p></section>
+<section class="card"><h2>À propos du moteur</h2><p class="hint">VoxCPM2 est un modèle neuronal multilingue. Le service distant peut se mettre en veille, être en file d'attente ou appliquer des quotas. Les requêtes vocales sont traitées par le service Hugging Face, pas par GitHub Pages.</p></section>
 </main>
-<footer>Nikko Studio · Moteur vocal neuronal local · Les poids du modèle sont téléchargés séparément et ne sont pas stockés dans GitHub.</footer>
-<script>
-const tabs=[...document.querySelectorAll('.tab')];
-tabs.forEach(button=>button.addEventListener('click',()=>{tabs.forEach(t=>t.setAttribute('aria-selected',String(t===button)));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===button.dataset.tab));}));
-const statusEl=document.getElementById('engineStatus'),healthEl=document.getElementById('health'),feedback=document.getElementById('feedback'),player=document.getElementById('player'),speak=document.getElementById('speak');
-async function checkEngine(){try{const r=await fetch('/api/health');if(!r.ok)throw Error();const d=await r.json();statusEl.textContent=d.model_loaded?'Moteur prêt':'Moteur installé · modèle à charger';healthEl.textContent=d.model_loaded?'VoxCPM2 chargé et prêt.':'Serveur local actif. Le modèle sera chargé à la première génération.';}catch{statusEl.textContent='Moteur local non connecté';healthEl.textContent='Pour activer la voix, lance launch_windows.bat sur ton PC puis ouvre http://127.0.0.1:8000.';}}
-speak.addEventListener('click',async()=>{const text=document.getElementById('text').value.trim();if(!text){feedback.textContent='Écris un texte avant de lancer la génération.';return;}if(text.length>1000){feedback.textContent='Limite : 1 000 caractères par génération.';return;}speak.disabled=true;player.hidden=true;feedback.textContent='Nikko prépare sa voix… Le premier chargement peut prendre plusieurs minutes.';try{const response=await fetch('/api/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language:document.getElementById('language').value,mood:document.getElementById('mood').value})});if(!response.ok){const err=await response.json().catch(()=>({detail:'Erreur du moteur vocal.'}));throw Error(err.detail||'Erreur du moteur vocal.');}const blob=await response.blob();if(player.dataset.url)URL.revokeObjectURL(player.dataset.url);const url=URL.createObjectURL(blob);player.dataset.url=url;player.src=url;player.hidden=false;await player.play();feedback.textContent='Nikko a parlé ! Tu peux écouter ou enregistrer le résultat.';}catch(e){feedback.textContent=e.message.includes('Failed to fetch')?'Serveur vocal non connecté. Lance launch_windows.bat puis ouvre http://127.0.0.1:8000.':e.message;}finally{speak.disabled=false;}});
-document.getElementById('clear').addEventListener('click',()=>{document.getElementById('text').value='';player.pause();player.removeAttribute('src');player.hidden=true;feedback.textContent='Texte effacé.';});
-checkEngine();
-</script>
+<footer>Nikko Studio · Interface hébergée sur GitHub Pages · Génération audio fournie par Hugging Face Spaces.</footer>
 </body></html>
