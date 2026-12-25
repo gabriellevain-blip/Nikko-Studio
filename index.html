@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101018">
 <title>Nikko Studio</title>
-<script type="module" src="https://gradio.s3-us-west-2.amazonaws.com/5.20.1/gradio.js"></script>
+
 <style>
 :root{color-scheme:dark;--bg:#0d0d14;--panel:#171722;--line:#303044;--text:#f4f2fb;--muted:#a5a2b7;--accent:#bd8cff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#34234d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -12,9 +12,9 @@ header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:
 main{max-width:1080px;margin:42px auto;padding:0 22px}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;font-size:11px}
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.sub,.hint{color:var(--muted)}.card{background:linear-gradient(145deg,var(--panel),#14141e);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:24px}
 h2{font-size:19px;margin:0 0 10px}.profile{border:1px solid #6d5730;background:#332a1b;color:#f5dba7;padding:14px 16px;border-radius:12px;margin:18px 0}
-.profile code{white-space:normal;color:#fff0c5}.embed{background:#fff;border-radius:14px;overflow:hidden;min-height:820px}.embed gradio-app{width:100%;min-height:820px}
+.profile code{white-space:normal;color:#fff0c5}.embed{background:#171722;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:900px}.embed iframe{display:block;width:100%;height:900px;border:0;background:#171722}
 footer{max-width:1080px;margin:30px auto;padding:0 22px 35px;color:var(--muted);font-size:12px}
-@media(max-width:720px){header{padding:0 18px}.status{max-width:130px;text-align:right}main{margin:28px auto}.embed,.embed gradio-app{min-height:1000px}}
+@media(max-width:720px){header{padding:0 18px}.status{max-width:130px;text-align:right}main{margin:28px auto}.embed{min-height:1050px}.embed iframe{height:1050px}}
 </style></head>
 <body>
 <header><div class="brand">Nikko <span>Studio</span></div><div class="status">Voix neuronale en ligne</div></header>
@@ -24,7 +24,7 @@ footer{max-width:1080px;margin:30px auto;padding:0 22px 35px;color:var(--muted);
 <h2>Nikko Talk · Génération vocale</h2>
 <p class="hint">Le moteur audio est intégré ci-dessous depuis Hugging Face Spaces. Il fonctionne indépendamment de GitHub Pages.</p>
 <div class="profile"><strong>Profil vocal à utiliser dans « Control Instruction » :</strong><br><code>Original young feminine voice for the character Nikko; bright, high-pitched, clear, lively and expressive, youthful but natural, cheerful energy, crisp French or Japanese pronunciation. Do not imitate any real person.</code><br><br>Tu peux modifier l'expression (douce, joyeuse, énergique…) sans changer l'identité vocale.</div>
-<div class="embed"><gradio-app space="inmean/voxcpm2-demo"></gradio-app></div>
+<div class="embed"><iframe title="Générateur vocal VoxCPM2" src="https://inmean-voxcpm2-demo.hf.space/" loading="lazy" allow="clipboard-read; clipboard-write; autoplay" referrerpolicy="no-referrer"></iframe></div><p class="hint">Si le générateur ne s’affiche pas dans cette fenêtre, <a href="https://huggingface.co/spaces/inmean/voxcpm2-demo" target="_blank" rel="noopener noreferrer">ouvre directement le moteur VoxCPM2</a>.</p>
 </section>
 <section class="card"><h2>Nikko Sing</h2><p class="hint">Le moteur intégré génère de la parole. La synthèse chantée avec notes, durée des syllabes, vibrato et mélodie reste une étape séparée : elle n'est pas encore disponible.</p></section>
 <section class="card"><h2>À propos du moteur</h2><p class="hint">VoxCPM2 est un modèle neuronal multilingue. Le service distant peut se mettre en veille, être en file d'attente ou appliquer des quotas. Les requêtes vocales sont traitées par le service Hugging Face, pas par GitHub Pages.</p></section>
