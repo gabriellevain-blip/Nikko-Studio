@@ -1,13 +1,5 @@
-# Nikko Voice Engine
+# Nikko Studio engine
 
-The speech backend uses the official VoxCPM2 neural TTS Python API.
+The local Python engine has been retired. The current backend is implemented as Cloudflare Pages Functions in `functions/api/` and uses the Cloudflare AI binding.
 
-- `app.py` — local FastAPI server and neural inference endpoint.
-- `launch_windows.bat` — creates a Python environment, installs dependencies and starts the app.
-- `requirements.txt` — Python packages.
-
-The public model weights are downloaded on first use. No Hugging Face login or token is required. The model requires a compatible local environment; see the root README for hardware and setup details.
-
-No Windows speech API, browser `speechSynthesis`, oscillator, formant beeps, or external voice website is used.
-
-Speech generation is connected in the interface. Singing is not yet implemented.
+Visitors use Nikko Studio entirely in the browser. Cloudflare account setup and AI billing are still required by the site owner. The first voice is temporary; the final unique Nikko voice is a later milestone.
