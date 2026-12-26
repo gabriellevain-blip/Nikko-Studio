@@ -1,9 +1,5 @@
-# GitHub Pages and local speech engine
+# Cloudflare Pages integration
 
-GitHub Pages hosts the Nikko Studio interface only. It cannot run the neural model.
+Nikko Studio's production target is Cloudflare Pages, not GitHub Pages. The `functions/api/` directory contains the server-side health and speech endpoints. The Pages project must have a Workers AI binding named `AI` and be redeployed after the binding is added.
 
-The published interface connects to the local Nikko engine at `http://127.0.0.1:8000`. The user starts that engine on their own PC with `launch_windows.bat`. The API allows requests only from the official GitHub Pages origin and localhost.
-
-No Gradio Space, third-party voice website, Hugging Face token, iframe, or external speech account is embedded in the site. The public model weights are downloaded anonymously by the local Python library on first use; no account or access token is required.
-
-See the repository README for installation and hardware requirements.
+The browser calls same-origin `/api/health` and `/api/tts`; no local process or browser-side provider key is used. See the root README for setup and billing notes.
