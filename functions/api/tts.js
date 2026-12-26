@@ -9,7 +9,8 @@ function json(data, status = 200) {
 }
 
 function decodeBase64Audio(value) {
-  const clean = value.replace(/^data:audio\\/[^;]+;base64,/, "");
+  const comma = value.indexOf(",");
+  const clean = value.startsWith("data:audio/") && comma >= 0 ? value.slice(comma + 1) : value;
   const binary = atob(clean);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -47,7 +48,7 @@ export async function onRequestPost({ request, env }) {
 
     const audio = generated?.result?.audio ?? generated?.audio;
 
-    if (typeof audio === "string" && /^https?:\\/\\//i.test(audio)) {
+    if (typeof audio === "string" && (audio.startsWith("https://") || audio.startsWith("http://"))) {
       const audioResponse = await fetch(audio);
       if (!audioResponse.ok) {
         console.error("Nikko TTS audio download failed:", audioResponse.status);
