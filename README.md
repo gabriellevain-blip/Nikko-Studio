@@ -1,32 +1,32 @@
 # Nikko Studio
 
-Nikko Studio is an original voice-design workspace for the character Nikko.
+Nikko Studio contains a static interface and an optional local neural voice engine.
 
-## GitHub Pages
+## Make Nikko speak
 
-The interface is a static website and can be published from the repository root:
+1. Install **Python 3.11 64-bit** on Windows. During installation, enable "Add Python to PATH".
+2. Download this repository from GitHub using **Code → Download ZIP**, then extract it.
+3. Double-click `launch_windows.bat`.
+4. Wait for the engine window to say that Uvicorn is running.
+5. Open https://gabriellevain-blip.github.io/Nikko-Studio/ and go to **Les essais**.
+6. Enter a French or Japanese sentence and click **Faire parler Nikko**.
 
-- Repository Settings → Pages
-- Deploy from a branch
-- Branch: `main`
-- Folder: `/(root)`
+The first setup installs Python packages. The first speech request downloads the public VoxCPM2 model weights (several GB), so it needs an internet connection and disk space. No Hugging Face account or token is required. Keep the engine window open while using the website.
 
-Website: https://gabriellevain-blip.github.io/Nikko-Studio/
+## Hardware and limitations
 
-## Voice design workspace
+VoxCPM2 is a 2-billion-parameter neural TTS model. The upstream project specifies Python 3.10–3.12, PyTorch 2.5+, and CUDA 12+; its published reference is about 8 GB of VRAM on an NVIDIA GPU. CPU-only operation may be extremely slow or may not fit in memory. The install script does not guarantee compatibility with every PC.
 
-The current web app lets you define and save a detailed voice profile:
-- vocal identity and register
-- perceived pitch, texture and character
-- energy, speaking speed, expressiveness and emotions
-- French and Japanese pronunciation preferences
-- reference sentences in both languages
-- profile variants, local browser saving and JSON export
+The browser interface connects only to the local engine at 127.0.0.1. Text is sent to that local process and is not sent to a third-party voice website. GitHub Pages itself cannot execute the model.
 
-No Hugging Face login, external voice-site embed, Windows speech engine, or browser speech synthesis is used by this interface.
+## Voice identity
 
-## Important technical status
+Nikko uses a fixed original voice description. The interface does not expose sliders that change her identity. The same seed is used to improve consistency, but voice-design generation is not as consistent as a trained speaker-specific model. A dedicated, authorized reference recording and later fine-tuning would be the next step toward a more stable unique voice.
 
-This release is the voice-design and specification workspace. It does **not yet generate audio**. GitHub Pages can host the interface but cannot run a large neural speech model or train a custom voice by itself. A separate inference/training engine must be implemented and connected before the Generate Audio feature can be real.
+## Technology
 
-The saved JSON profile is intended to become the configuration input for that dedicated Nikko voice engine. A custom neural voice will also require suitable, licensed training/reference data; the profile alone cannot create a natural voice.
+- Interface: HTML/CSS/JavaScript, GitHub Pages.
+- Local API: FastAPI.
+- Speech model: [OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM), Apache-2.0.
+- Languages: French and Japanese.
+- No Windows speech, browser speech synthesis, Hugging Face token, or external TTS service.
