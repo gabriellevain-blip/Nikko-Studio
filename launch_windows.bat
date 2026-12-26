@@ -34,7 +34,7 @@ if errorlevel 1 goto failed
 echo.
 echo Le moteur demarre. Le modele VoxCPM2 sera telecharge au premier essai.
 echo Cette fenetre doit rester ouverte pendant l'utilisation.
-start "" http://127.0.0.1:8000
+start "" cmd /c "timeout /t 3 /nobreak >nul & start http://127.0.0.1:8000"
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 goto end
 :failed
