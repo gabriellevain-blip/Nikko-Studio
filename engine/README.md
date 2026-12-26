@@ -1,13 +1,13 @@
 # Nikko Voice Engine
 
-The first speech backend uses the upstream VoxCPM2 neural TTS model through its official Python API.
+The speech backend uses the official VoxCPM2 neural TTS Python API.
 
 - `app.py` — local FastAPI server and neural inference endpoint.
 - `launch_windows.bat` — creates a Python environment, installs dependencies and starts the app.
-- `tools/prepare_common_voice.py` — prepares a manifest from a separately downloaded Common Voice archive.
+- `requirements.txt` — Python packages.
 
-The model is downloaded from Hugging Face on first generation. Its weights are not stored here.
+The public model weights are downloaded on first use. No Hugging Face login or token is required. The model requires a compatible local environment; see the root README for hardware and setup details.
 
-No Windows speech API, browser `speechSynthesis`, oscillator, formant-bip or fallback voice is used.
+No Windows speech API, browser `speechSynthesis`, oscillator, formant beeps, or external voice website is used.
 
-Speech generation is implemented; singing is not yet implemented.
+Speech generation is connected in the interface. Singing is not yet implemented.
