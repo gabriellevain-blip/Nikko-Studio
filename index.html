@@ -2,135 +2,52 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111019">
-<title>Nikko Studio — Voice Designer</title>
+<title>Nikko Studio — Atelier vocal</title>
 <style>
-:root{color-scheme:dark;--bg:#111019;--side:#15131e;--panel:#1b1926;--panel2:#211e2e;--line:#302b40;--txt:#f5f1fc;--muted:#a19aae;--soft:#777184;--pink:#f29acb;--violet:#b99aff;--mint:#9edac4;--red:#f0a1a8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}
-aside{background:var(--side);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;min-height:100vh}
-.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 28px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(140deg,#f29acb,#aa8df3);display:grid;place-items:center;color:#24172e;font-size:20px;font-weight:900}.brand b{font-size:16px;letter-spacing:-.4px}.brand small{display:block;color:var(--soft);font-size:9px;letter-spacing:1.6px;font-weight:800}
-.navlabel{font-size:9px;letter-spacing:1.6px;color:#777184;font-weight:800;padding:12px 10px 8px}.nav{display:flex;align-items:center;gap:11px;padding:11px 12px;color:#a8a1b4;border-radius:10px;margin:2px 0;font-size:12px}.nav.active{background:#30253c;color:#f6d5f0;border:1px solid #554064}.nav .ico{width:18px;text-align:center;font-size:15px}.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 9px 0;color:#7e778c;font-size:10px;line-height:1.7}
-main{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:#111019cc;position:sticky;top:0;z-index:3;backdrop-filter:blur(16px)}.crumb{color:var(--muted);font-size:11px}.crumb strong{color:var(--txt);font-weight:650}.top-actions{display:flex;gap:9px;align-items:center}.save{border:1px solid #51445f;background:#272132;color:#e6d9f5;padding:8px 13px;border-radius:9px;font-size:11px}.save.primary{background:linear-gradient(100deg,#ef9bce,#b99aff);color:#271b31;border:0;font-weight:800}
-.wrap{max-width:1220px;margin:0 auto;padding:34px 36px 60px}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}.eyebrow{color:var(--pink);font-size:9px;letter-spacing:2px;font-weight:850;text-transform:uppercase}.heading h1{font-size:32px;line-height:1.15;letter-spacing:-1.1px;margin:7px 0}.heading p{color:var(--muted);font-size:12px;margin:0;max-width:560px}.draft{border:1px solid #4b3b58;background:#251d30;color:#d9c4ec;border-radius:99px;padding:7px 11px;font-size:10px;white-space:nowrap}
-.steps{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:22px;overflow:auto}.step{display:flex;align-items:center;gap:8px;color:#817a8e;font-size:11px;white-space:nowrap}.step .num{width:22px;height:22px;border-radius:50%;border:1px solid #4a4355;display:grid;place-items:center;font-size:10px}.step.active{color:#f1d6ef}.step.active .num{background:#573b66;border-color:#a47ac0;color:#fff}.step-line{height:1px;background:#373143;width:45px;flex:none}
-.grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(285px,.75fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:16px}.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}.panelhead h2{font-size:14px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:11px;margin:4px 0 0}.label{display:block;color:#d6cfdf;font-size:10px;font-weight:750;letter-spacing:.65px;margin-bottom:8px}.field{margin-bottom:18px}.field:last-child{margin-bottom:0}textarea,input[type=text],select{width:100%;background:#12111a;border:1px solid #393346;border-radius:9px;color:var(--txt);padding:11px 12px;outline:none;font-size:12px}textarea{resize:vertical;min-height:93px;line-height:1.6}textarea:focus,input:focus,select:focus{border-color:#a984c7;box-shadow:0 0 0 3px #a984c71b}textarea::placeholder,input::placeholder{color:#70697c}.hint{font-size:10px;color:#81798e;margin-top:6px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.seg{display:flex;gap:5px;flex-wrap:wrap}.seg button{border:1px solid #3c3548;background:#171520;color:#aaa2b5;border-radius:8px;padding:8px 10px;font-size:10px}.seg button.active{background:#45304f;border-color:#9c70b6;color:#f8e6fa}
-.range-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}.range-row .label{margin:0}.value{font-size:10px;color:#d4b5ee;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#c49ae8;height:4px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;background:#282234;color:#cfc2dd;font-size:9px;margin:2px}
-.prompt-preview{padding:12px;background:#14121c;border:1px solid #383044;border-radius:9px;color:#c6b8d5;font-size:11px;line-height:1.6}
-.avatar{width:56px;height:56px;border-radius:17px;background:linear-gradient(145deg,#f5acd0,#a58df4);display:grid;place-items:center;color:#33203c;font-size:25px;font-weight:900;box-shadow:0 9px 24px #a87ed833}
-.identity{display:flex;gap:13px;align-items:center}.identity h3{margin:0;font-size:14px}.identity p{margin:3px 0 0;color:var(--muted);font-size:10px}
-.btnrow{display:flex;gap:8px;margin-top:16px}.btn{border:1px solid #494052;background:#252130;color:#e1d8ea;padding:10px 13px;border-radius:9px;font-size:11px}.btn.main{background:linear-gradient(100deg,#f19ccc,#b89aff);color:#291b32;border:0;font-weight:850}.btn:disabled{opacity:.5;cursor:not-allowed}
-.sample{background:#14121c;border:1px solid #373044;border-radius:10px;padding:12px}.sample-top{display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#c9bdd5}.wave{height:37px;display:flex;align-items:center;gap:3px;margin:9px 0}.wave i{display:block;width:3px;border-radius:4px;background:linear-gradient(#f29acb,#a98df2);opacity:.85}
-.notice{border:1px solid #4a3a54;background:#241d2c;border-radius:10px;padding:12px;color:#b9aec6;font-size:10px;line-height:1.6}.notice b{color:#eedcf5}
-.history{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #302b3b}.history:first-of-type{border-top:0}.history .mini{width:30px;height:30px;border-radius:9px;background:#30253b;display:grid;place-items:center;color:#e8c6f0}.history b{font-size:10px}.history small{display:block;color:#898194;font-size:9px}
-footer{padding:18px 36px;border-top:1px solid var(--line);color:#777184;font-size:9px;display:flex;justify-content:space-between}
-.toast{position:fixed;bottom:22px;right:24px;background:#292235;border:1px solid #655075;color:#f2e7fa;padding:12px 16px;border-radius:10px;font-size:11px;box-shadow:0 12px 36px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:980px){.app{grid-template-columns:195px 1fr}.grid{grid-template-columns:1fr}.wrap{padding:28px 24px}.topbar{padding:0 24px}}
-@media(max-width:650px){.app{display:block}aside{min-height:0;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 9px}.navlabel,.sidebottom{display:none}.navs{display:flex;gap:5px;overflow:auto}.nav{white-space:nowrap;padding:8px 10px}.topbar{height:53px;padding:0 15px}.wrap{padding:23px 15px}.heading{align-items:flex-start}.heading h1{font-size:27px}.draft{display:none}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}footer{padding:14px 15px}}
-</style>
-</head>
-<body>
-<div class="app">
-<aside>
- <div class="brand"><div class="logo">N</div><div><b>Nikko Studio</b><small>VOICE DESIGN WORKSPACE</small></div></div>
- <div class="navlabel">ESPACE DE TRAVAIL</div>
- <div class="navs">
-  <div class="nav active"><span class="ico">✧</span> Créer une voix</div>
-  <div class="nav"><span class="ico">◉</span> Mes voix</div>
-  <div class="nav"><span class="ico">▤</span> Historique</div>
- </div>
- <div class="sidebottom">PROJET ACTUEL<br><b style="color:#d8cde4">Nikko · Voix originale</b><br>Version de travail 01</div>
-</aside>
-<main>
- <div class="topbar"><div class="crumb">Mes projets　/　<strong>Conception de Nikko</strong></div><div class="top-actions"><button class="save" id="export">Exporter le profil</button><button class="save primary" id="save">Enregistrer la voix</button></div></div>
- <div class="wrap">
-  <div class="heading"><div><div class="eyebrow">Voice design · Projet Nikko</div><h1>Construisons son identité vocale.</h1><p>Définis le timbre, le caractère et la façon de parler de Nikko. Ajuste chaque détail pour obtenir une identité cohérente en français et en japonais.</p></div><div class="draft">● PROFIL EN COURS</div></div>
-  <div class="steps"><div class="step active"><span class="num">1</span> Identité vocale</div><div class="step-line"></div><div class="step"><span class="num">2</span> Caractère & expression</div><div class="step-line"></div><div class="step"><span class="num">3</span> Prononciation</div><div class="step-line"></div><div class="step"><span class="num">4</span> Aperçu & validation</div></div>
-  <div class="grid">
-   <div>
-    <section class="panel">
-     <div class="panelhead"><div><h2>01 · Identité de la voix</h2><p class="sub">Les caractéristiques fondamentales qui rendent Nikko reconnaissable.</p></div><span class="chip">NIKKO VOICE</span></div>
-     <div class="two">
-      <div class="field"><label class="label" for="name">NOM DE LA VOIX</label><input id="name" type="text" value="Nikko — Original"></div>
-      <div class="field"><label class="label" for="type">IDENTITÉ VOCALE</label><select id="type"><option>Voix féminine</option><option>Voix androgyne</option><option>Voix masculine</option><option>Voix stylisée / personnage</option></select></div>
-     </div>
-     <div class="field"><label class="label">REGISTRE VOCAL</label><div class="seg" id="register"><button data-v="Très aigu">Très aigu</button><button class="active" data-v="Aigu">Aigu</button><button data-v="Médium aigu">Médium aigu</button><button data-v="Médium">Médium</button></div></div>
-     <div class="field"><div class="range-row"><label class="label">HAUTEUR PERÇUE</label><span class="value" id="pitchVal">78 / 100</span></div><input id="pitch" type="range" min="0" max="100" value="78"><div class="hint">De grave à très aigu · définit la couleur générale, pas une simple accélération.</div></div>
-     <div class="two">
-      <div class="field"><label class="label" for="texture">TEXTURE</label><select id="texture"><option value="Claire et cristalline">Claire et cristalline</option><option value="Douce et aérienne">Douce et aérienne</option><option value="Ronde et chaleureuse">Ronde et chaleureuse</option><option value="Légèrement soufflée">Légèrement soufflée</option><option value="Brillante et nasale">Brillante et nasale</option></select></div>
-      <div class="field"><label class="label" for="age">COULEUR DU PERSONNAGE</label><select id="age"><option>Jeune et vive</option><option>Jeune et douce</option><option>Mature et posée</option><option>Fantaisiste et animée</option></select></div>
-     </div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><div><h2>02 · Personnalité & interprétation</h2><p class="sub">Comment Nikko transmet ses émotions à travers sa voix.</p></div></div>
-     <div class="field"><label class="label">ÉNERGIE GÉNÉRALE</label><div class="seg" id="energy"><button data-v="Calme">Calme</button><button data-v="Équilibrée">Équilibrée</button><button class="active" data-v="Pétillante">Pétillante</button><button data-v="Débordante">Débordante</button></div></div>
-     <div class="two">
-      <div class="field"><div class="range-row"><label class="label">VITESSE DE PAROLE</label><span class="value" id="speedVal">58 / 100</span></div><input id="speed" type="range" min="0" max="100" value="58"></div>
-      <div class="field"><div class="range-row"><label class="label">EXPRESSIVITÉ</label><span class="value" id="expressVal">86 / 100</span></div><input id="express" type="range" min="0" max="100" value="86"></div>
-     </div>
-     <div class="field"><label class="label">ÉMOTIONS À MAÎTRISER</label><div class="seg multi" id="emotions"><button class="active" data-v="Joie">Joie</button><button class="active" data-v="Curiosité">Curiosité</button><button class="active" data-v="Surprise">Surprise</button><button data-v="Tristesse">Tristesse</button><button class="active" data-v="Détermination">Détermination</button><button data-v="Chuchotement">Chuchotement</button><button class="active" data-v="Rire">Rire</button></div></div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><div><h2>03 · Langues & prononciation</h2><p class="sub">Une même identité, avec une articulation adaptée à chaque langue.</p></div></div>
-     <div class="field"><label class="label">LANGUES PRINCIPALES</label><div class="seg multi" id="langs"><button class="active" data-v="Français">🇫🇷 Français</button><button class="active" data-v="Japonais">🇯🇵 Japonais</button></div></div>
-     <div class="two">
-      <div class="field"><label class="label" for="french">ACCENT FRANÇAIS</label><select id="french"><option>Français standard</option><option>Français léger et chantant</option><option>Français familier naturel</option></select></div>
-      <div class="field"><label class="label" for="japanese">PRONONCIATION JAPONAISE</label><select id="japanese"><option>Japonaise native</option><option>Japonaise douce et claire</option><option>Japonaise très expressive</option></select></div>
-     </div>
-     <div class="field"><label class="label" for="notes">DÉTAILS DE PRONONCIATION</label><textarea id="notes" style="min-height:68px" placeholder="Ex. : voyelles nettes, consonnes douces, fins de phrases légèrement montantes…">Voyelles claires, consonnes précises mais douces, fins de phrases vivantes et naturelles. Garder la même identité vocale dans les deux langues.</textarea></div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><div><h2>04 · Texte de référence</h2><p class="sub">Un texte commun servira à comparer les futurs essais de la voix.</p></div><span class="chip">TEXTE D'ESSAI</span></div>
-     <div class="field"><label class="label" for="sample">PHRASE FRANÇAISE</label><textarea id="sample" style="min-height:65px">Salut ! Moi, c'est Nikko. Je suis tellement contente de te rencontrer ! On va faire plein de choses ensemble !</textarea></div>
-     <div class="field"><label class="label" for="sampleja">PHRASE JAPONAISE</label><textarea id="sampleja" style="min-height:65px">やっほー！ニッコーだよ！会えてすっごくうれしい！これから一緒にいっぱい楽しもうね！</textarea></div>
-    </section>
-   </div>
-   <div>
-    <section class="panel">
-     <div class="panelhead"><h2>Identité de Nikko</h2><span class="chip">APERÇU</span></div>
-     <div class="identity"><div class="avatar">N</div><div><h3 id="cardName">Nikko — Original</h3><p>Voix de personnage · Français / Japonais</p></div></div>
-     <div style="height:16px"></div><div class="prompt-preview" id="summary">Voix féminine, registre aigu, timbre clair et cristallin. Jeune et vive, pétillante, expressive. Français et japonais.</div>
-     <div style="height:13px"></div><div class="notice"><b>Important :</b> ce profil décrit la voix à construire. Il ne produit pas encore d'audio. Le moteur neuronal de Nikko devra ensuite être entraîné ou configuré avec ces caractéristiques.</div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><h2>Fiche vocale</h2></div>
-     <div class="range-row"><span class="label">Hauteur</span><span class="value" id="statPitch">78%</span></div><div style="height:5px;background:#302a3a;border-radius:8px;margin-bottom:13px"><div id="barPitch" style="height:5px;width:78%;background:linear-gradient(90deg,#f29acb,#b99aff);border-radius:8px"></div></div>
-     <div class="range-row"><span class="label">Expressivité</span><span class="value" id="statExpress">86%</span></div><div style="height:5px;background:#302a3a;border-radius:8px;margin-bottom:13px"><div id="barExpress" style="height:5px;width:86%;background:linear-gradient(90deg,#f29acb,#b99aff);border-radius:8px"></div></div>
-     <div class="range-row"><span class="label">Vitesse</span><span class="value" id="statSpeed">58%</span></div><div style="height:5px;background:#302a3a;border-radius:8px"><div id="barSpeed" style="height:5px;width:58%;background:linear-gradient(90deg,#f29acb,#b99aff);border-radius:8px"></div></div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><h2>Versions du profil</h2><span class="chip" id="versionCount">1 VERSION</span></div>
-     <div id="history"><div class="history"><div class="mini">✧</div><div><b>Version initiale</b><small>Profil de départ · Nikko</small></div></div></div>
-     <div class="btnrow"><button class="btn" id="newVersion">＋ Sauvegarder une variante</button></div>
-    </section>
-    <section class="panel">
-     <div class="panelhead"><h2>Étape suivante</h2></div>
-     <p class="sub" style="line-height:1.7">Après validation du profil, nous pourrons préparer le moteur vocal dédié : données de prononciation, voix de référence autorisée, entraînement et génération audio.</p>
-     <div class="btnrow"><button class="btn main" id="export2">Exporter la fiche technique ↗</button></div>
-    </section>
-   </div>
-  </div>
- </div>
- <footer><span>Nikko Studio · Atelier de conception vocale</span><span>Projet Nikko · Profil local</span></footer>
-</main>
-</div>
-<div class="toast" id="toast"></div>
+:root{color-scheme:dark;--bg:#111019;--panel:#1b1926;--line:#302b40;--txt:#f5f1fc;--muted:#aaa1b7;--pink:#f29acb;--violet:#b99aff;--mint:#9edac4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 Inter,system-ui,sans-serif}button,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:220px 1fr}aside{background:#15131e;border-right:1px solid var(--line);padding:24px 18px}.brand{font-weight:800;font-size:17px;margin-bottom:32px}.brand span{display:inline-grid;place-items:center;background:linear-gradient(140deg,var(--pink),var(--violet));color:#25182e;width:36px;height:36px;border-radius:12px;margin-right:9px}.muted{color:var(--muted)}.side-note{margin-top:35px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:11px}.navstep{display:block;width:100%;text-align:left;background:none;border:0;color:#9c94aa;padding:12px;border-radius:9px;margin:4px 0}.navstep.active{background:#30253c;color:#f8e6fa}.navstep:disabled{opacity:.45;cursor:not-allowed}main{min-width:0}.top{height:64px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:var(--muted);font-size:12px}.wrap{max-width:1000px;margin:auto;padding:38px 34px 70px}.eyebrow{color:var(--pink);font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase}h1{font-size:32px;letter-spacing:-1px;margin:7px 0 8px}h2{font-size:17px;margin:0 0 6px}.lead{color:var(--muted);max-width:680px;margin:0 0 27px}.progress{display:flex;gap:8px;margin:24px 0 28px}.dot{height:4px;flex:1;background:#393345;border-radius:8px}.dot.active{background:linear-gradient(90deg,var(--pink),var(--violet))}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:23px;margin-bottom:16px}.row{display:flex;align-items:center;gap:17px}.avatar{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;background:linear-gradient(140deg,var(--pink),var(--violet));color:#2c1b35;font-size:30px;font-weight:900}.tag{display:inline-block;background:#30253c;color:#e8c9f0;padding:5px 9px;border-radius:7px;font-size:10px;margin:3px}.fixed{border:1px solid #536e65;background:#1b2b29;color:#c4eadb;padding:12px 14px;border-radius:10px;font-size:12px;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sound{background:#14121c;border:1px solid #383044;border-radius:10px;padding:14px}.sound b{font-size:19px;color:#f4c4e3}.sound p{font-size:11px;color:var(--muted);margin:5px 0 0}.sound small{color:#8e859c}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.btn{border:1px solid #51445f;background:#272132;color:#eee2f6;padding:10px 16px;border-radius:9px}.btn.primary{background:linear-gradient(100deg,var(--pink),var(--violet));border:0;color:#291b32;font-weight:800}.btn:disabled{opacity:.35;cursor:not-allowed}textarea{width:100%;min-height:100px;background:#12111a;border:1px solid #393346;border-radius:9px;color:var(--txt);padding:12px;resize:vertical}.notice{font-size:12px;color:var(--muted);line-height:1.7;border-left:3px solid var(--violet);padding:10px 14px;background:#211e2e;border-radius:0 8px 8px 0}.status{font-size:11px;color:#c4eadb}.hidden{display:none}.footer{color:#777184;font-size:10px;border-top:1px solid var(--line);padding:18px 34px}
+@media(max-width:700px){.app{display:block}aside{padding:13px}.brand{margin-bottom:10px}.navs{display:flex;overflow:auto;gap:4px}.navstep{white-space:nowrap;width:auto;padding:8px}.side-note{display:none}.top{height:50px;padding:0 15px}.wrap{padding:24px 15px 50px}h1{font-size:26px}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+</style></head>
+<body><div class="app">
+<aside><div class="brand"><span>N</span>Nikko Studio</div><div class="muted" style="font-size:10px;letter-spacing:1.5px;margin:0 0 8px 10px">CONSTRUCTION DE NIKKO</div>
+<div class="navs">
+<button class="navstep active" data-step="0">01 · Son identité</button>
+<button class="navstep" data-step="1">02 · Ses phonèmes</button>
+<button class="navstep" data-step="2">03 · Son moteur</button>
+<button class="navstep" data-step="3">04 · Les essais</button>
+</div><div class="side-note">L'identité de Nikko est fixée. Les étapes suivantes servent à fabriquer sa voix, pas à changer qui elle est.</div></aside>
+<main><div class="top"><span>Projet / <b style="color:#f5f1fc">Nikko — voix originale</b></span><span id="stepLabel">Étape 1 sur 4</span></div>
+<div class="wrap">
+<section class="page" data-page="0"><div class="eyebrow">Étape 1 · Référence officielle</div><h1>Voici la voix de Nikko.</h1><p class="lead">On conserve une seule identité vocale de référence. Elle ne sera pas redéfinie avec des réglages arbitraires.</p>
+<div class="panel"><div class="row"><div class="avatar">N</div><div><h2>Nikko</h2><div class="muted">Voix originale · Français et japonais</div><span class="tag">Aiguë</span><span class="tag">Claire</span><span class="tag">Jeune et vive</span><span class="tag">Expressive</span></div></div><div class="fixed">✓ Identité de référence verrouillée — les réglages de fabrication ne doivent pas dénaturer cette voix.</div></div>
+<div class="panel"><h2>Ce qu'on cherche à obtenir</h2><p class="muted">Une voix synthétique qui semble réellement parler : consonnes nettes, voyelles naturelles, respiration et intonation vivantes. Pas une suite de bips, ni une voix Windows, ni une lecture robotique de texte.</p></div>
+<div class="actions"><span></span><button class="btn primary next">Continuer vers les phonèmes →</button></div></section>
+
+<section class="page hidden" data-page="1"><div class="eyebrow">Étape 2 · Base phonétique</div><h1>Construire les sons de sa voix.</h1><p class="lead">Avant de prononcer des phrases, le moteur doit maîtriser les sons élémentaires et leurs enchaînements dans les deux langues.</p>
+<div class="panel"><h2>Inventaire de départ</h2><p class="muted">Ces familles servent à organiser le travail. Elles ne sont pas encore des enregistrements audio.</p><div class="grid">
+<div class="sound"><b>Voyelles françaises</b><p>a · e · é · è · i · o · ou · u · eu · an · on · in</p><small>Voyelles orales et nasales</small></div>
+<div class="sound"><b>Voyelles japonaises</b><p>あ a · い i · う u · え e · お o</p><small>Cinq voyelles de base</small></div>
+<div class="sound"><b>Consonnes</b><p>p · b · t · d · k · g · f · v · s · z · ch · m · n · r · l</p><small>À compléter selon les règles de chaque langue</small></div>
+<div class="sound"><b>Enchaînements</b><p>syllabes, consonnes doubles, liaisons et transitions</p><small>Le point clé pour éviter l'effet « sons collés »</small></div>
+</div></div>
+<div class="panel"><h2>Référence de prononciation</h2><p class="muted">On gardera les mêmes phrases de test pour vérifier que les sons restent cohérents.</p><p>🇫🇷 « Salut ! Moi, c'est Nikko. Je suis contente de te rencontrer ! »</p><p>🇯🇵 « やっほー！ニッコーだよ！会えてうれしい！ »</p><div class="notice">Important : cette liste est une base de travail linguistique. Pour obtenir une vraie voix, il faudra ensuite disposer de données audio autorisées et exploitables, pas seulement d'une liste de phonèmes.</div></div>
+<div class="actions"><button class="btn back">← Retour</button><button class="btn primary next">Continuer vers le moteur →</button></div></section>
+
+<section class="page hidden" data-page="2"><div class="eyebrow">Étape 3 · Moteur vocal</div><h1>Donner une voix à ces sons.</h1><p class="lead">C'est ici que le travail devient technique : le moteur doit apprendre à produire une parole fluide à partir du texte et des phonèmes.</p>
+<div class="panel"><h2>Architecture prévue</h2><div class="sound" style="margin:12px 0"><b>Texte</b><p>Phrase française ou japonaise</p></div><div class="sound" style="margin:12px 0"><b>Analyse phonétique</b><p>Découpage en phonèmes, syllabes et durées</p></div><div class="sound" style="margin:12px 0"><b>Modèle acoustique neuronal</b><p>Génération d'une voix naturelle respectant l'identité de Nikko</p></div><div class="sound" style="margin:12px 0"><b>Vocodeur</b><p>Transformation en signal audio écoutable</p></div></div>
+<div class="notice"><b style="color:#f5f1fc">État réel :</b> le moteur audio n'est pas encore installé ni entraîné. Aucun son ne sera simulé ici. Il faut sélectionner une base technique compatible avec le français et le japonais, vérifier sa licence et préparer les données nécessaires. Pas de compte externe ni de jeton Hugging Face à demander dans Nikko Studio.</div>
+<div class="actions"><button class="btn back">← Retour</button><button class="btn primary next">Passer aux essais →</button></div></section>
+
+<section class="page hidden" data-page="3"><div class="eyebrow">Étape 4 · Essais de parole</div><h1>Préparer les premiers tests.</h1><p class="lead">Ces textes serviront à comparer la prononciation et le naturel de Nikko lorsque le moteur audio sera prêt.</p>
+<div class="panel"><h2>Essai français</h2><textarea id="fr">Salut ! Moi, c'est Nikko. Je suis tellement contente de te rencontrer !</textarea></div><div class="panel"><h2>Essai japonais</h2><textarea id="ja">やっほー！ニッコーだよ！会えてすっごくうれしい！</textarea></div>
+<div class="notice">Le bouton audio sera activé uniquement quand un véritable moteur neuronal sera relié. Cette page ne remplace pas la génération vocale et n'utilise aucune voix système.</div>
+<div class="actions"><button class="btn back">← Retour</button><button class="btn primary" id="saveTests">Enregistrer les textes de test</button></div></section>
+</div><div class="footer">Nikko Studio · Atelier vocal · Identité de Nikko préservée</div></main></div>
 <script>
-const $=id=>document.getElementById(id);let versions=1;
-function selected(id){return [...$(id).querySelectorAll('button.active')].map(b=>b.dataset.v)}
-function pick(id){$(id).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{if($(id).classList.contains('multi'))b.classList.toggle('active');else{$(id).querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}refresh()}))}
-['register','energy','emotions','langs'].forEach(pick);
-function val(id){return $(id).value}
-function profile(){return {name:val('name'),identity:val('type'),register:selected('register')[0],pitch:+val('pitch'),texture:val('texture'),character:val('age'),energy:selected('energy')[0],speed:+val('speed'),expressiveness:+val('express'),emotions:selected('emotions'),languages:selected('langs'),frenchAccent:val('french'),japanesePronunciation:val('japanese'),pronunciationNotes:val('notes'),testTextFrench:val('sample'),testTextJapanese:val('sampleja'),format:'NikkoStudioVoiceProfile',version:1}}
-function refresh(){const p=profile();$('cardName').textContent=p.name||'Nikko — Original';$('summary').textContent=p.identity+', registre '+p.register.toLowerCase()+', timbre '+p.texture.toLowerCase()+'. '+p.character+', énergie '+p.energy.toLowerCase()+', expressivité '+p.expressiveness+'%. Langues : '+(p.languages.join(', ')||'non définies')+'.';for(const [id,n] of [['pitch',p.pitch],['speed',p.speed],['express',p.expressiveness]]){$(id+'Val').textContent=n+' / 100';$('stat'+(id==='pitch'?'Pitch':id==='speed'?'Speed':'Express')).textContent=n+'%';$('bar'+(id==='pitch'?'Pitch':id==='speed'?'Speed':'Express')).style.width=n+'%'}}
-['name','type','pitch','texture','age','speed','express','french','japanese','notes','sample','sampleja'].forEach(id=>$(id).addEventListener('input',refresh));
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2500)}
-function download(){const data=JSON.stringify(profile(),null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='nikko-voice-profile.json';a.click();URL.revokeObjectURL(url);toast('Fiche vocale exportée.')}
-$('export').onclick=download;$('export2').onclick=download;
-$('save').onclick=()=>{localStorage.setItem('nikkoVoiceProfile',JSON.stringify(profile()));toast('Profil Nikko enregistré sur cet appareil.')};
-$('newVersion').onclick=()=>{versions++;const p=profile();const el=document.createElement('div');el.className='history';el.innerHTML='<div class="mini">✧</div><div><b></b><small></small></div>';el.querySelector('b').textContent='Variante '+versions;el.querySelector('small').textContent=p.register+' · '+p.texture+' · '+p.energy; $('history').prepend(el);$('versionCount').textContent=versions+' VERSIONS';toast('Variante ajoutée à ton historique.')};
-try{const saved=JSON.parse(localStorage.getItem('nikkoVoiceProfile')||'null');if(saved){for(const id of ['name','type','pitch','texture','age','speed','express','french','japanese','notes','sample','sampleja'])if(saved[{name:'name',type:'identity',pitch:'pitch',texture:'texture',age:'character',speed:'speed',express:'expressiveness',french:'frenchAccent',japanese:'japanesePronunciation',notes:'pronunciationNotes',sample:'testTextFrench',sampleja:'testTextJapanese'}[id]]!==undefined)$(id).value=saved[{name:'name',type:'identity',pitch:'pitch',texture:'texture',age:'character',speed:'speed',express:'expressiveness',french:'frenchAccent',japanese:'japanesePronunciation',notes:'pronunciationNotes',sample:'testTextFrench',sampleja:'testTextJapanese'}[id]];for(const id of ['register','energy','emotions','langs']){const values=id==='register'?[saved.register]:id==='energy'?[saved.energy]:id==='emotions'?saved.emotions:saved.languages;$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('active',values.includes(b.dataset.v)))}}}catch(e){}
-refresh();
-</script>
-</body></html>
+let current=0;const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('.navstep')];
+function show(n){current=Math.max(0,Math.min(3,n));pages.forEach((p,i)=>p.classList.toggle('hidden',i!==current));nav.forEach((b,i)=>{b.classList.toggle('active',i===current);b.disabled=i>current+1});document.getElementById('stepLabel').textContent='Étape '+(current+1)+' sur 4';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i<=current));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>show(current+1)));document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',()=>show(current-1)));nav.forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.step);if(n<=current+1)show(n)}));
+document.getElementById('saveTests').addEventListener('click',()=>{localStorage.setItem('nikkoTestTexts',JSON.stringify({fr:document.getElementById('fr').value,ja:document.getElementById('ja').value}));alert('Textes de test enregistrés sur cet appareil.');});
+try{const t=JSON.parse(localStorage.getItem('nikkoTestTexts')||'null');if(t){document.getElementById('fr').value=t.fr||document.getElementById('fr').value;document.getElementById('ja').value=t.ja||document.getElementById('ja').value}}catch(e){}
+show(0);
+</script></body></html>
