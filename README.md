@@ -1,32 +1,29 @@
 # Nikko Studio
 
-Nikko Studio contains a static interface and an optional local neural voice engine.
+Nikko Studio is a browser-based voice studio. The interface is hosted on Cloudflare Pages and speech is generated server-side through the Cloudflare AI binding.
 
-## Make Nikko speak
+## Cloudflare deployment
 
-1. Install **Python 3.11 64-bit** on Windows. During installation, enable "Add Python to PATH".
-2. Download this repository from GitHub using **Code → Download ZIP**, then extract it.
-3. Double-click `launch_windows.bat`.
-4. Wait for the engine window to say that Uvicorn is running.
-5. Open https://gabriellevain-blip.github.io/Nikko-Studio/ and go to **Les essais**.
-6. Enter a French or Japanese sentence and click **Faire parler Nikko**.
+1. In Cloudflare, open Workers & Pages → Create → Pages → Connect to Git.
+2. Select gabriellevain-blip/Nikko-Studio.
+3. Leave the build command empty and set the output directory to the repository root (/).
+4. In the new Pages project, open Settings → Bindings → Add → Workers AI.
+5. Set the variable name to exactly AI, save, and redeploy.
 
-The first setup installs Python packages. The first speech request downloads the public VoxCPM2 model weights (several GB), so it needs an internet connection and disk space. No Hugging Face account or token is required. Keep the engine window open while using the website.
+The repository includes Pages Functions under functions/api/. They keep provider calls on the server; no API key is exposed in the browser. The AI binding must be enabled on the Cloudflare account, and the account must have the necessary AI billing/credits for the selected third-party model. Cloudflare documents that third-party model usage is billed through Unified Billing.
 
-## Hardware and limitations
+## Temporary voice engine
 
-VoxCPM2 is a 2-billion-parameter neural TTS model. The upstream project specifies Python 3.10–3.12, PyTorch 2.5+, and CUDA 12+; its published reference is about 8 GB of VRAM on an NVIDIA GPU. CPU-only operation may be extremely slow or may not fit in memory. The install script does not guarantee compatibility with every PC.
+The first online engine is MiniMax Speech 2.8 HD through Cloudflare AI. It supports French and Japanese, expressive speech, and voice cloning. Nikko currently uses separate temporary system voices for French and Japanese:
+- French: French_MovieLeadFemale
+- Japanese: Japanese_DecisivePrincess
 
-The browser interface connects only to the local engine at 127.0.0.1. Text is sent to that local process and is not sent to a third-party voice website. GitHub Pages itself cannot execute the model.
+These are temporary voices, not Nikko's final unique voice. The next stage is to create a dedicated voice design or clone from an audio reference for which the project has permission. Do not present the temporary voices as the definitive Nikko voice.
 
-## Voice identity
+## Costs
 
-Nikko uses a fixed original voice description. The interface does not expose sliders that change her identity. The same seed is used to improve consistency, but voice-design generation is not as consistent as a trained speaker-specific model. A dedicated, authorized reference recording and later fine-tuning would be the next step toward a more stable unique voice.
+MiniMax Speech 2.8 HD is listed by Cloudflare at $0.0001 per character. This is not a guaranteed free service. Check the Cloudflare AI billing page before enabling public use. Add rate limiting and usage controls before opening the endpoint to the public.
 
-## Technology
+## Privacy and safety
 
-- Interface: HTML/CSS/JavaScript, GitHub Pages.
-- Local API: FastAPI.
-- Speech model: [OpenBMB VoxCPM2](https://github.com/OpenBMB/VoxCPM), Apache-2.0.
-- Languages: French and Japanese.
-- No Windows speech, browser speech synthesis, Hugging Face token, or external TTS service.
+The text entered by a visitor is sent to Cloudflare and the selected model provider to generate speech. Do not send sensitive personal information. The API limits input length and only accepts French or Japanese requests.
