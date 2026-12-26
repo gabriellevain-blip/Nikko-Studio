@@ -1,11 +1,12 @@
 export async function onRequestGet({ env }) {
-  const ready = Boolean(env.AI && typeof env.AI.run === "function");
+  const ready = Boolean(env.MINIMAX_API_KEY);
   return Response.json({
     ok: true,
     ready,
-    provider: "Cloudflare AI",
-    model: "minimax/speech-2.8-hd",
-    message: ready ? "Voice service configured" : "Workers AI binding named AI is missing"
+    provider: "MiniMax API via Cloudflare Pages",
+    model: "speech-2.8-hd",
+    voiceDesign: "MiniMax Voice Design",
+    message: ready ? "MiniMax API key configured" : "Secret MINIMAX_API_KEY is missing"
   }, {
     headers: { "Cache-Control": "no-store" }
   });
